@@ -1,7 +1,7 @@
 variable "features_list" {
   description = "List of GuardDuty features to enable."
   type        = list(string)
-  default     = [
+  default = [
     "S3_DATA_EVENTS",
     "EBS_MALWARE_PROTECTION",
     "RDS_LOGIN_EVENTS",
