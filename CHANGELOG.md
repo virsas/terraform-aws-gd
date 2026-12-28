@@ -13,3 +13,7 @@
 
 - Manage `RDS_LOGIN_EVENTS` with dedicated detector and organization feature resources
 - Ignore `additional_configuration` drift on `RDS_LOGIN_EVENTS`, which the GuardDuty API updates outside of Terraform
+
+## [v2.0] (2026-12-28)
+
+- Support for AWS provider v6 (`>= 5.8, < 7.0`)

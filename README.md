@@ -19,13 +19,13 @@ A Terraform module for managing [Amazon GuardDuty](https://docs.aws.amazon.com/g
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 5.8, < 7.0 |
 
 ## Providers
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 5.8, < 7.0 |
 
 ---
 
@@ -37,7 +37,7 @@ Enable a detector with the default set of protection features:
 
 ```hcl
 module "guardduty" {
-  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v1.2"
+  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v2.0"
 }
 ```
 
@@ -47,7 +47,7 @@ Enable only the features you need by overriding `features_list`:
 
 ```hcl
 module "guardduty_minimal" {
-  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v1.2"
+  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v2.0"
 
   features_list = [
     "S3_DATA_EVENTS",
@@ -62,7 +62,7 @@ Designate the security account as GuardDuty delegated administrator and automati
 
 ```hcl
 module "guardduty_admin" {
-  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v1.2"
+  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v2.0"
 
   admin_create     = true
   admin_account_id = "123456789012"
@@ -84,7 +84,7 @@ Publish findings to an S3 bucket encrypted with a customer managed KMS key. The 
 
 ```hcl
 module "guardduty_export" {
-  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v1.2"
+  source = "git::https://github.com/virsas/terraform-aws-gd.git?ref=v2.0"
 
   s3_arn  = "arn:aws:s3:::vss-guardduty-findings"
   kms_arn = "arn:aws:kms:eu-west-1:123456789012:key/12345678-1234-1234-1234-123456789012"
